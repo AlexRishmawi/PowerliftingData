@@ -7,6 +7,7 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import Pipeline
 
+#ADJUST FILE PATH IF NEEDED
 data = pd.read_csv('cleanedData/data_ready_for_ml.csv')
 data = data[data['Max_GL'] > 0] # Filter out outliers
 target = 'Max_GL' # The Target Sheffield GL

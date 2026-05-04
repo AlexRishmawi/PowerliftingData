@@ -7,8 +7,8 @@ from sklearn.pipeline import Pipeline
 from sklearn.metrics import confusion_matrix, mean_absolute_error
 import matplotlib.pyplot as plt
 import seaborn as sns
-
-# 1. Define the 7-dimensional feature vector and target
+# ADJUST FILE PATH IF NEEDED
+# Define the 7-dimensional feature vector and target
 svm_data = pd.read_csv('cleanedData/data_ready_for_ml.csv')
 svm_data = svm_data[svm_data['Max_GL'] > 80] # Filter to focus on top performers (Sheffield GL > 80)
 target = 'Max_GL' # The Target Sheffield GL
@@ -28,7 +28,7 @@ svr_pipeline = Pipeline([
     ('svr', SVR(kernel='rbf'))
 ])
 
-# 4. Hyperparameter Tuning (Finding optimal C and Epsilon)
+# Hyperparameter Tuning (Finding optimal C and Epsilon)
 param_grid = {
     'svr__C': [0.1, 1, 10, 100],        # The penalty for outliers
     'svr__epsilon': [0.5, 1.0, 2.0, 5.0], # The width of the error-free tube

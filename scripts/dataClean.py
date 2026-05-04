@@ -1,7 +1,7 @@
 import pandas as pd
 import numpy as np
-
-DATA_FILE_PATH = 'rawData/openipfData.csv'
+#INPUT DATA FILE PATH HERE
+DATA_FILE_PATH = ' ' #Dowload raw openipf-latest data from https://openpowerlifting.gitlab.io/opl-csv/bulk-csv.html
 
 def clean_data(file_path):
     # read the data from the specified file path
@@ -15,7 +15,7 @@ def clean_data(file_path):
     data = data.query(
         "Event == 'SBD' and " 
         "Equipment == 'Raw' and "
-        "Date >= '2023-01-01' and " ## May need to adjust date range depending on data availability
+        "Date >= '2023-01-01' and " 
         "Sanctioned != 'No'" 
     )
     # Sort by GL Points
@@ -51,6 +51,7 @@ def combine_data(file_path):
                                            'Prev_Meet_1_Goodlift', 'Prev_Meet_2_Goodlift', 'Prev_Meet_3_Goodlift']]
     data_ready_for_ml.to_csv('cleanedData/data_ready_for_ml.csv', index=False)
 
-
+#Creates data_ready_for_ml.csv which is the input for all ML models
 clean_data(DATA_FILE_PATH)
 combine_data('cleanedData/cleaned_openipfData.csv')
+

@@ -10,7 +10,7 @@ from sklearn.metrics import mean_absolute_error
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-
+# ADJUST FILE PATH IF NEEDED
 X_Raw = pd.read_csv('cleanedData/data_ready_for_ml.csv')
 X_Raw = X_Raw[X_Raw['Max_GL'] > 0] 
 target = 'Max_GL' # The Target Sheffield GL
@@ -37,19 +37,23 @@ X_test_tensor = torch.tensor(X_test_pca, dtype=torch.float32)
 y_test_tensor = torch.tensor(y_test, dtype=torch.float32)
 
 class FNN(nn.Module):
-    def __init__(self, input_dim):
+    def __init__(self, input_dim, dropout_rate=0.3):
         super(FNN, self).__init__()
         self.fc1 = nn.Linear(input_dim, 64)
         self.relu1 = nn.ReLU()
+        self.dropout1 = nn.Dropout(dropout_rate)
         self.fc2 = nn.Linear(64, 32)
         self.relu2 = nn.ReLU()
+        self.dropout2 = nn.Dropout(dropout_rate)
         self.fc3 = nn.Linear(32, 1)
 
     def forward(self, x):
         out = self.fc1(x)
         out = self.relu1(out)
+        out = self.dropout1(out)
         out = self.fc2(out)
         out = self.relu2(out)
+        out = self.dropout2(out)
         out = self.fc3(out)
         return out
     
