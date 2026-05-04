@@ -10,8 +10,9 @@ In powerlifting, determining the absolute "best" lifter across varying body weig
 This project executes a multi-stage machine learning study to forecast a powerlifter's GL score and predict weight-class champions. It compares constrained optimization algorithms against unconstrained deep learning architectures to map physiological ceilings.
 
 ## 📊 Dataset
-Data is sourced and cleaned from the **OpenIPF** powerlifting competition records.
-* **Target Variable:** `Max_GL` (The lifter's projected Goodlift points at the championship level).
+Data is sourced and cleaned from the **OpenIPF-latest** powerlifting competition records:
+https://openpowerlifting.gitlab.io/opl-csv/bulk-csv.html
+* **Target Variable:** `Max_GL` (Equivalent to 'Goodlift' from original dataset. The lifter's projected Goodlift points at the championship level).
 * **Demographics:** `Sex`, `Age`, `BodyweightKg`, `BodyweightKg_Std`
 * **Time-Series Performance:** `MeetCount`, and GL scores from the 3 most recent meets.
 
@@ -49,3 +50,7 @@ To forecast individual weight class champions, regression outputs were converted
    git clone https://github.com/AlexRishmawi/PowerliftingData.git
    cd PowerliftingData
    pip install -r requirements.txt
+
+2. Download Dataset:
+   https://openpowerlifting.gitlab.io/opl-csv/bulk-csv.html
+   
